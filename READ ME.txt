@@ -1,0 +1,88 @@
+# JARVIS - AI Desktop Assistant
+
+A sophisticated voice-activated AI assistant that runs completely locally on Windows 11 using free, open-source technologies.
+
+## Features
+
+- 🎤 Voice recognition (Greek & English)
+- 🗣️ Text-to-speech
+- 🤖 Local AI processing via Ollama (Llama 3.2:3b)
+- 📝 Smart Notes System with Notion integration
+- 📅 Google Calendar integration
+- 💻 Full system control capabilities
+- 🎨 Modern Iron Man-inspired UI
+- 📊 Real-time system monitoring
+
+## Tech Stack
+
+- **Backend**: Python 3.12, Flask
+- **Frontend**: HTML, Tailwind CSS, JavaScript
+- **Desktop**: pywebview
+- **AI**: Ollama (Llama 3.2:3b), sentence-transformers, spaCy
+- **Voice**: SpeechRecognition, pyttsx3
+- **Integrations**: Notion API, Google Calendar API
+
+## Installation
+
+### Prerequisites
+
+1. Python 3.12
+2. Ollama installed with Llama 3.2:3b model
+3. Git
+
+### Setup
+
+1. Clone the repository:
+```bash
+git clone https://github.com/YOUR_USERNAME/jarvis-ai-assistant.git
+cd jarvis-ai-assistant
+```
+
+2. Create virtual environment:
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+4. Configure credentials:
+   - Add your Notion API token (if using Notes feature)
+   - Add Google Calendar credentials (if using Calendar feature)
+
+5. Run JARVIS:
+```bash
+python launcher.py
+```
+
+## Configuration
+
+- Notion integration: Add your `NOTION_TOKEN` and `NOTION_DATABASE_ID`
+- Google Calendar: Place `credentials.json` in project root
+- Ollama: Ensure Llama 3.2:3b model is pulled
+
+## Usage
+
+1. Launch JARVIS using `launcher.py`
+2. Use voice commands or type in the chat
+3. Ask questions, take notes, manage calendar, control system
+
+## Development Roadmap
+
+- [x] Smart Notes System
+- [ ] Email & Communication Hub
+- [ ] Advanced Voice Features
+- [ ] Plugin System
+- [ ] Smart Automation
+- [ ] iOS Mobile App
+
+## License
+
+MIT License
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.

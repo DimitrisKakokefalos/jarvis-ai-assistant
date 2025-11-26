@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+venv312/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.code-workspace
+
+# Secrets & Credentials
+credentials.json
+token.json
+token.pickle
+notion_config.json
+.env
+config.ini
+*_secrets.json
+*_token.json
+*_credentials.json
+
+# Database & Cache
+*.db
+*.sqlite
+*.json.bak
+jarvis_memory.json
+jarvis_calendar.json
+jarvis_profiles.json
+jarvis_notes.json
+test_*.json
+test_ai_memory.json
+test_calendar.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# Logs
+*.log
+logs/
+
+# Notion API
+notion_token.txt
+
+# Google API
+token.pickle
+credentials.json
+
+# Backup files
+*.bak
+*.backup
+*~
+.gitignore.backup

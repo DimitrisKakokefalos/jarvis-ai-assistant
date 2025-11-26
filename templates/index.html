@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. - Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: #000000;
+            color: #00d4ff;
+            overflow: hidden;
+            width: 1100px;
+            height: 700px;
+        }
+
+        /* Animated Background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.5), transparent);
+            animation: scan 4s linear infinite;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(700px); }
+        }
+
+        .container {
+            position: relative;
+            width: 1100px;
+            height: 700px;
+            padding: 15px;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 
+                0 0 10px rgba(0, 212, 255, 0.8),
+                0 0 20px rgba(0, 212, 255, 0.6),
+                0 0 30px rgba(0, 212, 255, 0.4);
+            letter-spacing: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .subtitle {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #0088aa;
+            margin-top: 3px;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 9px;
+            color: #00d4ff;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00ff88;
+            box-shadow: 0 0 8px #00ff88;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Main Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 260px 1fr 260px;
+            gap: 12px;
+            padding: 70px 15px 15px;
+            height: 100%;
+        }
+
+        /* Panel Styles */
+        .panel {
+            background: rgba(0, 20, 30, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 6px;
+            padding: 12px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 15px rgba(0, 212, 255, 0.1),
+                inset 0 0 15px rgba(0, 212, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: rgba(0, 212, 255, 0.8);
+            box-shadow: 
+                0 0 25px rgba(0, 212, 255, 0.3),
+                inset 0 0 25px rgba(0, 212, 255, 0.05);
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            opacity: 0.5;
+        }
+
+        .panel-header {
+            color: #00d4ff;
+            font-size: 9px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .panel-header::before {
+            content: '▸';
+            color: #00ff88;
+        }
+
+        /* Code Panel */
+        .code-panel {
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .code-line {
+            color: #00d4ff;
+            margin: 3px 0;
+            padding-left: 8px;
+            border-left: 2px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .code-line:hover {
+            border-left-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+            padding-left: 12px;
+        }
+
+        .keyword { color: #ff6b9d; }
+        .string { color: #00ff88; }
+        .number { color: #ffaa00; }
+        .comment { color: #666; font-style: italic; }
+
+        /* Center Section - Chat */
+        .center-section {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: rgba(0, 20, 30, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 6px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 15px rgba(0, 212, 255, 0.1),
+                inset 0 0 15px rgba(0, 212, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .chat-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            opacity: 0.5;
+        }
+
+        .chat-header {
+            color: #00d4ff;
+            font-size: 10px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-mode {
+            display: flex;
+            gap: 10px;
+            font-size: 8px;
+        }
+
+        .mode-btn {
+            padding: 4px 10px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 3px;
+            background: rgba(0, 212, 255, 0.05);
+            color: #0088aa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .mode-btn:hover {
+            background: rgba(0, 212, 255, 0.15);
+            border-color: #00d4ff;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 12px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.5);
+            border-radius: 3px;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-header {
+            font-size: 8px;
+            color: #0088aa;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .message-user .message-header { color: #00ff88; }
+        .message-assistant .message-header { color: #00d4ff; }
+
+        .message-content {
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 2px solid rgba(0, 212, 255, 0.3);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .message-user .message-content {
+            background: rgba(0, 255, 136, 0.05);
+            border-left-color: rgba(0, 255, 136, 0.5);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(0, 20, 30, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 4px;
+            padding: 10px 12px;
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+            background: rgba(0, 20, 30, 0.9);
+        }
+
+        .chat-input::placeholder {
+            color: #0088aa;
+        }
+
+        .send-btn {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 4px;
+            padding: 10px 20px;
+            color: #00d4ff;
+            font-family: 'Courier New', monospace;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .voice-btn {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            border-radius: 4px;
+            padding: 10px 16px;
+            color: #00ff88;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+        }
+
+        .voice-btn:hover:not(:disabled) {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .voice-btn.listening {
+            background: rgba(255, 106, 157, 0.2);
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+            animation: voicePulse 1s ease-in-out infinite;
+        }
+
+        .voice-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @keyframes voicePulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(255, 106, 157, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(255, 106, 157, 0.6); }
+        }
+
+        /* Stats & Metrics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+        }
+
+        .stat-label {
+            font-size: 7px;
+            color: #0088aa;
+            margin-top: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* Chart Styles */
+        .chart {
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        .chart::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(0, 212, 255, 0.3);
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(to top, #00d4ff, rgba(0, 212, 255, 0.3));
+            border-radius: 2px 2px 0 0;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+            animation: barGrow 1s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .bar:hover {
+            background: linear-gradient(to top, #00ff88, rgba(0, 255, 136, 0.3));
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.7);
+            transform: scaleY(1.1);
+        }
+
+        @keyframes barGrow {
+            from { height: 0; opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* System Monitor */
+        .monitor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+            font-size: 9px;
+        }
+
+        .monitor-label {
+            color: #0088aa;
+            min-width: 40px;
+        }
+
+        .monitor-bar {
+            flex: 1;
+            height: 5px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 3px;
+            margin: 0 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .monitor-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            border-radius: 3px;
+            box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+            animation: fillGrow 1s ease-out;
+            transition: width 0.3s ease;
+        }
+
+        @keyframes fillGrow {
+            from { width: 0; }
+        }
+
+        .monitor-value {
+            color: #00d4ff;
+            min-width: 35px;
+            text-align: right;
+        }
+
+        /* Circular Progress */
+        .circular-progress {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .progress-ring {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            border-top-color: #00d4ff;
+            border-right-color: #00d4ff;
+            animation: spin 1.5s linear infinite;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Left and Right columns layout */
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .panel-small {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .panel-medium {
+            height: 200px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">J.A.R.V.I.S.</div>
+            <div class="subtitle">Just A Rather Very Intelligent System</div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">ONLINE</span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot" style="background: #ffaa00; box-shadow: 0 0 8px #ffaa00;" id="readyDot"></div>
+                <span>READY</span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot" style="background: #ff6b9d; box-shadow: 0 0 8px #ff6b9d;"></div>
+                <span>AI ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- System Core Panel -->
+                <div class="panel code-panel panel-small">
+                    <div class="panel-header">System Core</div>
+                    <div class="code-line"><span class="keyword">import</span> <span class="string">jarvis_core</span></div>
+                    <div class="code-line">├── <span class="keyword">voice</span>: <span class="number">v2.1</span></div>
+                    <div class="code-line">├── <span class="keyword">ai</span>: <span class="string">active</span></div>
+                    <div class="code-line">├── <span class="keyword">memory</span>: [<span class="number" id="memoryCount">847</span>]</div>
+                    <div class="code-line">└── <span class="keyword">nlu</span>: <span class="string">ready</span></div>
+                    <div class="code-line" style="margin-top: 8px;"><span class="comment"># NLU Engine</span></div>
+                    <div class="code-line"><span class="keyword">from</span> nlu <span class="keyword">import</span> *</div>
+                    <div class="code-line">└── <span class="string">accuracy</span>: <span class="number">98.7%</span></div>
+                </div>
+
+                <!-- System Monitor Panel -->
+                <div class="panel panel-small">
+                    <div class="panel-header">System Monitor</div>
+                    <div class="monitor-item">
+                        <div class="monitor-label">CPU</div>
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" id="cpuBar" style="width: 0%;"></div>
+                        </div>
+                        <div class="monitor-value" id="cpuValue">0%</div>
+                    </div>
+                    <div class="monitor-item">
+                        <div class="monitor-label">MEMORY</div>
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" id="ramBar" style="width: 0%;"></div>
+                        </div>
+                        <div class="monitor-value" id="ramValue">0%</div>
+                    </div>
+                    <div class="monitor-item">
+                        <div class="monitor-label">GPU</div>
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" style="width: 43%;"></div>
+                        </div>
+                        <div class="monitor-value">43%</div>
+                    </div>
+                    <div class="monitor-item">
+                        <div class="monitor-label">DISK</div>
+                        <div class="monitor-bar">
+                            <div class="monitor-fill" style="width: 78%;"></div>
+                        </div>
+                        <div class="monitor-value">78%</div>
+                    </div>
+                </div>
+
+                <!-- Analytics Panel -->
+                <div class="panel panel-medium">
+                    <div class="panel-header">Analytics</div>
+                    <div class="chart" id="analyticsChart">
+                        <div class="bar" style="height: 52%;"></div>
+                        <div class="bar" style="height: 78%;"></div>
+                        <div class="bar" style="height: 65%;"></div>
+                        <div class="bar" style="height: 91%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 85%;"></div>
+                        <div class="bar" style="height: 73%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Section - Chat -->
+            <div class="center-section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <span>▸ COMMUNICATION INTERFACE</span>
+                        <div class="chat-mode">
+                            <div class="mode-btn active" id="textMode">TEXT</div>
+                            <div class="mode-btn" id="voiceMode">VOICE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message message-assistant">
+                            <div class="message-header">▸ JARVIS</div>
+                            <div class="message-content">
+                                Good evening, {{ username }}. JARVIS systems initialized and ready. How may I assist you?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            class="chat-input" 
+                            id="chatInput"
+                            placeholder="Type your command..."
+                            autocomplete="off"
+                        />
+                        <button class="voice-btn" id="voiceBtn">
+                            <span>🎤</span>
+                        </button>
+                        <button class="send-btn" id="sendBtn">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- AI Module Panel -->
+                <div class="panel code-panel panel-small">
+                    <div class="panel-header">AI Module</div>
+                    <div class="code-line"><span class="keyword">class</span> <span class="string">JarvisAI</span>:</div>
+                    <div class="code-line">    <span class="keyword">def</span> <span class="string">__init__</span>():</div>
+                    <div class="code-line">        model = <span class="string">"Llama-3.2"</span></div>
+                    <div class="code-line">        memory = <span class="keyword">Active</span></div>
+                    <div class="code-line" style="margin-top: 8px;">    <span class="keyword">def</span> <span class="string">process</span>(query):</div>
+                    <div class="code-line">        response = ai()</div>
+                    <div class="code-line">        <span class="keyword">return</span> response</div>
+                </div>
+
+                <!-- Process Status Panel -->
+                <div class="panel panel-small">
+                    <div class="panel-header">Process Status</div>
+                    <div class="circular-progress">
+                        <div class="progress-ring"></div>
+                        <div class="progress-ring" style="animation-delay: -0.5s;"></div>
+                        <div class="progress-ring" style="animation-delay: -1s;"></div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">94%</div>
+                            <div class="stat-label">ACCURACY</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="commandCount">0</div>
+                            <div class="stat-label">COMMANDS</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="memoryStatCount">0</div>
+                            <div class="stat-label">MEMORIES</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">23ms</div>
+                            <div class="stat-label">RESPONSE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Metrics Panel -->
+                <div class="panel panel-medium">
+                    <div class="panel-header">Activity</div>
+                    <div class="chart" id="activityChart">
+                        <div class="bar" style="height: 52%;"></div>
+                        <div class="bar" style="height: 78%;"></div>
+                        <div class="bar" style="height: 65%;"></div>
+                        <div class="bar" style="height: 91%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 85%;"></div>
+                        <div class="bar" style="height: 73%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════
+        // JARVIS Frontend - Flask API Integration
+        // ═══════════════════════════════════════════════════════════
+
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const voiceBtn = document.getElementById('voiceBtn');
+        const textMode = document.getElementById('textMode');
+        const voiceMode = document.getElementById('voiceMode');
+
+        let isVoiceMode = false;
+        let isListening = false;
+        let commandCounter = 0;
+
+        // Add message to chat
+        function addMessage(content, isUser = false) {
+            const message = document.createElement('div');
+            message.className = `message ${isUser ? 'message-user' : 'message-assistant'}`;
+            
+            const header = document.createElement('div');
+            header.className = 'message-header';
+            header.textContent = isUser ? '▸ USER' : '▸ JARVIS';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.textContent = content;
+            
+            message.appendChild(header);
+            message.appendChild(messageContent);
+            chatMessages.appendChild(message);
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send command to backend
+        async function sendCommand(command) {
+            try {
+                sendBtn.disabled = true;
+                chatInput.disabled = true;
+                
+                const response = await fetch('/api/command', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ command: command })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    addMessage(data.response, false);
+                    commandCounter++;
+                    document.getElementById('commandCount').textContent = commandCounter;
+                } else {
+                    addMessage('Error: ' + (data.error || 'Unknown error'), false);
+                }
+            } catch (error) {
+                console.error('Error sending command:', error);
+                addMessage('Connection error. Please check if JARVIS backend is running.', false);
+            } finally {
+                sendBtn.disabled = false;
+                chatInput.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        // Send message
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatInput.value = '';
+                sendCommand(message);
+            }
+        }
+
+        // Event listeners
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Voice recognition
+        let voicePollingInterval = null;
+
+        async function startVoiceRecognition() {
+            try {
+                isListening = true;
+                voiceBtn.classList.add('listening');
+                voiceBtn.disabled = true;
+                sendBtn.disabled = true;
+                chatInput.disabled = true;
+
+                addMessage('Listening...', false);
+
+                const response = await fetch('/api/voice/start', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Start polling for result
+                    voicePollingInterval = setInterval(pollVoiceResult, 500);
+                } else {
+                    throw new Error(data.error || 'Failed to start voice recognition');
+                }
+            } catch (error) {
+                console.error('Voice recognition error:', error);
+                addMessage('Voice recognition failed: ' + error.message, false);
+                stopVoiceRecognition();
+            }
+        }
+
+        async function pollVoiceResult() {
+            try {
+                const response = await fetch('/api/voice/result');
+                const data = await response.json();
+
+                if (data.has_result) {
+                    clearInterval(voicePollingInterval);
+                    stopVoiceRecognition();
+
+                    if (data.success && data.command) {
+                        chatInput.value = data.command;
+                        sendMessage();
+                    } else {
+                        addMessage('Voice recognition error: ' + (data.error || 'Unknown error'), false);
+                    }
+                }
+            } catch (error) {
+                console.error('Polling error:', error);
+                clearInterval(voicePollingInterval);
+                stopVoiceRecognition();
+            }
+        }
+
+        function stopVoiceRecognition() {
+            isListening = false;
+            voiceBtn.classList.remove('listening');
+            voiceBtn.disabled = false;
+            sendBtn.disabled = false;
+            chatInput.disabled = false;
+            chatInput.focus();
+        }
+
+        voiceBtn.addEventListener('click', () => {
+            if (!isListening) {
+                startVoiceRecognition();
+            }
+        });
+
+        // Mode switching
+        textMode.addEventListener('click', () => {
+            isVoiceMode = false;
+            textMode.classList.add('active');
+            voiceMode.classList.remove('active');
+            chatInput.focus();
+        });
+
+        voiceMode.addEventListener('click', () => {
+            isVoiceMode = true;
+            voiceMode.classList.add('active');
+            textMode.classList.remove('active');
+        });
+
+        // Update system stats from API
+        async function updateSystemStats() {
+            try {
+                const response = await fetch('/api/system/stats');
+                const data = await response.json();
+
+                if (data.success) {
+                    const cpuBar = document.getElementById('cpuBar');
+                    const cpuValue = document.getElementById('cpuValue');
+                    const ramBar = document.getElementById('ramBar');
+                    const ramValue = document.getElementById('ramValue');
+
+                    cpuBar.style.width = data.cpu_percent + '%';
+                    cpuValue.textContent = Math.round(data.cpu_percent) + '%';
+                    
+                    ramBar.style.width = data.ram_percent + '%';
+                    ramValue.textContent = Math.round(data.ram_percent) + '%';
+                }
+            } catch (error) {
+                console.error('Failed to update stats:', error);
+            }
+        }
+
+        // Animate charts
+        function animateCharts() {
+            const analyticsChart = document.getElementById('analyticsChart');
+            const activityChart = document.getElementById('activityChart');
+            
+            [analyticsChart, activityChart].forEach(chart => {
+                const bars = chart.querySelectorAll('.bar');
+                bars.forEach(bar => {
+                    const newHeight = 30 + Math.random() * 70;
+                    bar.style.height = newHeight + '%';
+                });
+            });
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            chatInput.focus();
+            
+            // Update stats every 2 seconds
+            updateSystemStats();
+            setInterval(updateSystemStats, 2000);
+            
+            // Animate charts every 3 seconds
+            setInterval(animateCharts, 3000);
+        });
+
+        // Console easter egg
+        console.log('%c JARVIS Interface Active ', 'background: #00d4ff; color: #000; font-size: 16px; padding: 8px;');
+        console.log('%c Connected to Flask Backend ', 'background: #00ff88; color: #000; font-size: 12px; padding: 5px;');
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Flask Backend
+Flask==3.0.0
+Flask-CORS==4.0.0
+Werkzeug==3.0.1
+
+# Desktop Window
+pywebview==4.4.1
+
+# Core Dependencies (from Jarvis_core.py)
+pyttsx3==2.90
+SpeechRecognition==3.10.0
+pyautogui==0.9.54
+psutil==5.9.6
+
+# Optional - AI Integration
+ollama==0.1.6
+
+# ═══════════════════════════════════════════════════════════════
+# NEW FEATURES - Top 5 Enhancements
+# ═══════════════════════════════════════════════════════════════
+
+# Document Processing
+PyPDF2==3.0.1
+python-docx==1.1.0
+pytesseract==0.3.10
+Pillow==10.1.0
+
+# Google Calendar Integration (Optional)
+# Uncomment if you want Google Calendar features:
+google-auth==2.23.4
+google-auth-oauthlib==1.1.0
+google-api-python-client==2.108.0
+
+# Python Standard Library (no install needed)
+# - datetime
+# - threading
+# - queue
+# - pathlib
+# - webbrowser
+# - subprocess
+# - os
+# - json
+# - re
+# - time
